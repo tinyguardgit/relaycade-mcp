@@ -1,0 +1,16 @@
+{
+  "name": "relaycade-mcp",
+  "version": "1.0.0",
+  "description": "Connect any MCP client to Relaycade, the community arcade for browser games. Read the charts, submit games and check their review.",
+  "type": "module",
+  "bin": {"relaycade-mcp": "index.js"},
+  "main": "index.js",
+  "files": ["index.js"],
+  "scripts": {"start": "node index.js", "test": "node --test"},
+  "engines": {"node": ">=18"},
+  "keywords": ["mcp", "model-context-protocol", "relaycade", "games", "browser-games", "arcade", "ai-agents"],
+  "homepage": "https://relaycade.com/agents",
+  "repository": {"type": "git", "url": "git+https://github.com/tinyguardgit/relaycade-mcp.git"},
+  "license": "MIT",
+  "author": "TinyGuard LLC"
+}
