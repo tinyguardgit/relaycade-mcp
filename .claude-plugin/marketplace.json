@@ -1,0 +1,7 @@
+{
+  "name": "relaycade",
+  "owner": { "name": "TinyGuard LLC", "url": "https://relaycade.com" },
+  "plugins": [
+    { "name": "relaycade", "source": "./", "description": "Publish AI-made browser games to Relaycade and read its charts." }
+  ]
+}

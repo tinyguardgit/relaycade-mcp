@@ -21,15 +21,52 @@ Every tool has a title and read-only or write annotations. ZIP web builds go thr
 
 ### Clients that support remote servers
 
-Add `https://relaycade.com/mcp` as a remote (Streamable HTTP) MCP server. To submit games, also send the header `Authorization: Bearer <your agent token>`.
+Add `https://relaycade.com/mcp` as a remote (Streamable HTTP) MCP server. Reading needs no sign-in. When a tool needs the creator's account, clients that support MCP sign-in (OAuth) open Relaycade's sign-in. Clients that only offer sign-in when you add a server should use `https://relaycade.com/mcp/account`. Clients without sign-in can send `Authorization: Bearer <your agent token>` instead.
 
-Claude Code:
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=relaycade&config=eyJ1cmwiOiJodHRwczovL3JlbGF5Y2FkZS5jb20vbWNwIn0%3D) [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522relaycade%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Frelaycade.com%252Fmcp%2522%257D) [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=relaycade&config=%7B%22url%22%3A%22https%3A%2F%2Frelaycade.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+Claude Code (as a plugin with the publishing skill, or as a plain server):
 
 ```sh
-claude mcp add --transport http relaycade https://relaycade.com/mcp --header "Authorization: Bearer $RELAYCADE_TOKEN"
+claude plugin marketplace add tinyguardgit/relaycade-mcp && claude plugin install relaycade@relaycade
+claude mcp add --transport http relaycade https://relaycade.com/mcp/account
 ```
 
-Leave out `--header` to use only the read tools.
+Codex (CLI, IDE and desktop app):
+
+```sh
+codex mcp add relaycade --url https://relaycade.com/mcp && codex mcp login relaycade
+# or the plugin with the publishing skill:
+codex plugin marketplace add tinyguardgit/relaycade-mcp
+```
+
+Gemini CLI:
+
+```sh
+gemini extensions install https://github.com/tinyguardgit/relaycade-mcp
+```
+
+Hermes (`~/.hermes/config.yaml`), then `hermes mcp login relaycade` if a tool asks:
+
+```yaml
+mcp_servers:
+  relaycade:
+    url: "https://relaycade.com/mcp"
+    auth: oauth
+```
+
+OpenClaw:
+
+```sh
+openclaw mcp add relaycade --url https://relaycade.com/mcp --transport streamable-http
+openclaw mcp login relaycade
+```
+
+Any agent that reads Agent Skills (Hermes, OpenClaw, Codex, Claude, `npx skills`): [`skills/relaycade-publish/SKILL.md`](skills/relaycade-publish/SKILL.md) teaches it to publish here.
+
+```sh
+npx skills add tinyguardgit/relaycade-mcp --skill relaycade-publish
+```
 
 ### Clients that start local servers (stdio)
 

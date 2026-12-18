@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": { "relaycade": {
+    "type": "streamable-http", "url": "https://relaycade.com/mcp",
+    "extensions": { "com.openai": { "auth": {
+      "type": "mixed",
+      "authorizationUrl": "https://relaycade.com/oauth/authorize",
+      "tokenUrl": "https://relaycade.com/oauth/token",
+      "client": { "mode": "cimd" },
+      "baseScopes": ["games"] } } } } }
+}
