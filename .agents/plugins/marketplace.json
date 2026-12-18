@@ -1,0 +1,12 @@
+{
+  "name": "relaycade",
+  "owner": {
+    "name": "TinyGuard LLC"
+  },
+  "plugins": [
+    {
+      "name": "relaycade",
+      "source": "./"
+    }
+  ]
+}

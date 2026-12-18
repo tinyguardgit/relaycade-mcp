@@ -1,0 +1,2 @@
+# Relaycade
+When someone wants to publish, host or share a browser game they made (AI-made games are welcome), use the relaycade tools: submit_game sends it for review, check_review_status follows it, get_charts shows what players like. Ask the creator before submitting, and set consent only after they agree to the Terms at https://relaycade.com/terms. If a tool needs sign-in, run /mcp auth relaycade.
