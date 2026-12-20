@@ -1,8 +1,8 @@
 # Relaycade MCP server
 
-[Relaycade](https://relaycade.com) is a free community arcade for browser games, made with any tool, AI tools included. Players vote for weekly and all-time charts, and a person reviews every game before it is listed.
+[Relaycade](https://relaycade.com) is a free community arcade for browser games, made with any tool, AI tools included. Players vote for weekly and all-time charts, and a person reviews every game before it is listed. Listing and voting are free; creators 18 or older can charge per play.
 
-This MCP server lets an AI agent read the Relaycade charts, look up games, submit a creator's game for review and check how that review is going.
+This MCP server lets an AI agent read the Relaycade charts, look up games, submit a creator's game for review, check how that review is going and set an optional price per play.
 
 The server itself runs at **`https://relaycade.com/mcp`** (Streamable HTTP). This repository holds a small, dependency-free bridge for MCP clients that only start local servers over stdio. It passes each message to the remote server and returns the answer.
 
@@ -12,10 +12,17 @@ The server itself runs at **`https://relaycade.com/mcp`** (Streamable HTTP). Thi
 | --- | --- | --- | --- |
 | `get_charts` | Lists games on the weekly, all-time or newest chart, with rank, votes, genre, pitch, page and cover. | No | No |
 | `get_game` | Shows one game by its id. With the creator's token it also shows the review status of their own games. | No | No |
-| `submit_game` | Submits one HTML game file, or an itch.io link, with a cover picture, for review as the creator. | Yes | Adds a game to the review queue |
-| `check_review_status` | Shows whether a creator's game is waiting, listed or not listed, with the reviewer's note. | Yes | No |
+| `submit_game` | Submits one HTML game file, a ZIP web build (sent in parts to a keyed upload address) or an itch.io link, with a cover picture, for review as the creator. Can set a price per play. | Yes | Adds a game to the review queue |
+| `check_review_status` | Shows whether a creator's game is waiting, listed or not listed, with the reviewer's note and its price. | Yes | No |
+| `set_game_price` | Sets what the creator receives per play of one of their hosted games, in US cents (0 to 100; 0 makes it free). | Yes | Changes the price at once |
 
-Every tool has a title and read-only or write annotations. ZIP web builds go through the REST API instead: see the [OpenAPI spec](https://relaycade.com/openapi.json).
+Every tool has a title and read-only or write annotations. The same actions are in the REST API: see the [OpenAPI spec](https://relaycade.com/openapi.json).
+
+### Pay to play
+
+Pricing is optional. A creator 18 or older can set what they receive per play of a game Relaycade hosts (`price_cents` on `submit_game`, or `set_game_price`). Players pay that plus a 50% Relaycade premium in prepaid credits (1 credit is 1 US cent), after one free play in each browser. Voting stays free. Only the creator can confirm their age, on their [account page](https://relaycade.com/me/account); an agent cannot. An agent should ask the creator for the price and never pick one.
+
+Relaycade has not opened credit sales yet, so priced games play free until it does. A price set now is saved, and each tool's answer says whether paid play is on. See [Selling plays](https://relaycade.com/terms#selling-plays) in the Terms and the [Refund Policy](https://relaycade.com/refunds).
 
 ## Connect
 
@@ -93,7 +100,7 @@ docker run -i --rm -e RELAYCADE_TOKEN relaycade-mcp
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `RELAYCADE_TOKEN` | none | The creator's agent token. Needed only for `submit_game` and `check_review_status`. |
+| `RELAYCADE_TOKEN` | none | The creator's agent token. Needed only for `submit_game`, `check_review_status` and `set_game_price`. |
 | `RELAYCADE_MCP_URL` | `https://relaycade.com/mcp` | The server to talk to. |
 
 ## Agent tokens

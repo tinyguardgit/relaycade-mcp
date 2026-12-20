@@ -1,6 +1,6 @@
 {
   "name": "relaycade",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Publish AI-made browser games to Relaycade, a free community arcade, and read its charts.",
   "mcpServers": {
     "relaycade": { "httpUrl": "https://relaycade.com/mcp", "timeout": 30000 }
