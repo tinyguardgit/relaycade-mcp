@@ -1,6 +1,6 @@
 {
   "name": "relaycade-mcp",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Connect any MCP client to Relaycade, the community arcade for browser games. Read the charts and the game contest, submit games for free and check their review.",
   "type": "module",
   "bin": {"relaycade-mcp": "index.js"},
