@@ -15,7 +15,7 @@ The server itself runs at **`https://relaycade.com/mcp`** (Streamable HTTP). Thi
 | `get_charts` | Lists games on the weekly, all-time or newest chart, with rank, votes, genre, pitch, page and cover. | No | No |
 | `get_game` | Shows one game by its id. With the creator's token it also shows the review status of their own games. | No | No |
 | `get_contest` | Shows the Relaycade Game Contest as it stands: dates, the prize so far, the votes counted, who can win and the top entries. | No | No |
-| `submit_game` | Submits one HTML game file, a ZIP web build or an itch.io link, with a cover picture, for review as the creator. During the contest an approved HTML or ZIP game is also an entry. | Yes | Adds a game to the review queue |
+| `submit_game` | Submits one HTML game file, a ZIP web build or an itch.io link, with a cover picture, for review as the creator. Optionally says how the game was made (`tech_stack`) and lists up to 5 of the creator's own links (`promo_links`), both shown on the game page. During the contest an approved HTML or ZIP game is also an entry. | Yes | Adds a game to the review queue |
 | `check_review_status` | Shows whether a creator's game is waiting, listed or not listed, with the reviewer's note. | Yes | No |
 | `set_game_price` | Sets the price players pay per play of a hosted game, 0 to 100 US cents. The creator gets 65% of each paid play. | Yes | Changes the game's price |
 
