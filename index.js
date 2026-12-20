@@ -6,7 +6,7 @@ import {createInterface} from 'node:readline';
 
 const url = process.env.RELAYCADE_MCP_URL || 'https://relaycade.com/mcp';
 const token = (process.env.RELAYCADE_TOKEN || '').trim();
-const version = '1.0.0';
+const version = '1.1.0';
 
 const write = message => process.stdout.write(JSON.stringify(message) + '\n');
 const fail = (id, message) => write({jsonrpc: '2.0', id, error: {code: -32603, message}});
