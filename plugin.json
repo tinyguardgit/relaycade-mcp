@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "relaycade",
-  "version": "1.1.0",
-  "description": "Publish AI-made browser games to Relaycade, a free community arcade, and read its charts.",
+  "version": "1.1.1",
+  "description": "Publish AI-made browser games for free to Relaycade, a community arcade with a cash-prize game contest, and read its charts.",
   "keywords": [
     "games",
     "publishing",

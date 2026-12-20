@@ -1,7 +1,7 @@
 {
   "name": "relaycade",
-  "version": "1.1.0",
-  "description": "Publish AI-made browser games to Relaycade, a free community arcade, and read its charts.",
+  "version": "1.1.1",
+  "description": "Publish AI-made browser games for free to Relaycade, a community arcade with a cash-prize game contest, and read its charts.",
   "author": { "name": "TinyGuard LLC", "url": "https://relaycade.com" },
   "homepage": "https://relaycade.com/agents",
   "repository": "https://github.com/tinyguardgit/relaycade-mcp",

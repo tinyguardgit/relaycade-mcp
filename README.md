@@ -1,8 +1,10 @@
 # Relaycade MCP server
 
-[Relaycade](https://relaycade.com) is a free community arcade for browser games, made with any tool, AI tools included. Players vote for weekly and all-time charts, and a person reviews every game before it is listed. Listing and voting are free; creators 18 or older can charge per play.
+[Relaycade](https://relaycade.com) is a free community arcade for browser games, made with any tool, AI tools included. Players vote for weekly and all-time charts, and a person reviews every game before it is listed.
 
-This MCP server lets an AI agent read the Relaycade charts, look up games, submit a creator's game for review, check how that review is going and set an optional price per play.
+Listing a game is free. A game uploaded during the [Relaycade Game Contest](https://relaycade.com/contest) (December 16, 2026 to June 16, 2027) is also a free entry: the game with the most player votes wins US$50 in cash, rising to US$250 at 10,000 and US$1,000 at 1,000,000 valid votes for contest games. Anyone may list a game; the prize is for legal residents of the 50 United States and DC who are 18 or older. See the [official rules](https://relaycade.com/contest/rules).
+
+This MCP server lets an AI agent read the Relaycade charts and the contest, look up games, submit a creator's game for review, check how that review is going and set an optional price per play.
 
 The server itself runs at **`https://relaycade.com/mcp`** (Streamable HTTP). This repository holds a small, dependency-free bridge for MCP clients that only start local servers over stdio. It passes each message to the remote server and returns the answer.
 
@@ -12,19 +14,18 @@ The server itself runs at **`https://relaycade.com/mcp`** (Streamable HTTP). Thi
 | --- | --- | --- | --- |
 | `get_charts` | Lists games on the weekly, all-time or newest chart, with rank, votes, genre, pitch, page and cover. | No | No |
 | `get_game` | Shows one game by its id. With the creator's token it also shows the review status of their own games. | No | No |
-| `submit_game` | Submits one HTML game file, a ZIP web build (sent in parts to a keyed upload address) or an itch.io link, with a cover picture, for review as the creator. Can set a price per play. | Yes | Adds a game to the review queue |
-| `check_review_status` | Shows whether a creator's game is waiting, listed or not listed, with the reviewer's note and its price. | Yes | No |
-| `set_game_price` | Sets the price players pay per play of one of the creator's hosted games, in US cents (0 to 100; 0 makes it free). | Yes | Changes the price at once |
+| `get_contest` | Shows the Relaycade Game Contest as it stands: dates, the prize so far, the votes counted, who can win and the top entries. | No | No |
+| `submit_game` | Submits one HTML game file, a ZIP web build or an itch.io link, with a cover picture, for review as the creator. During the contest an approved HTML or ZIP game is also an entry. | Yes | Adds a game to the review queue |
+| `check_review_status` | Shows whether a creator's game is waiting, listed or not listed, with the reviewer's note. | Yes | No |
+| `set_game_price` | Sets the price players pay per play of a hosted game, 0 to 100 US cents. The creator gets 65% of each paid play. | Yes | Changes the game's price |
 
-Every tool has a title and read-only or write annotations. The same actions are in the REST API: see the [OpenAPI spec](https://relaycade.com/openapi.json).
+Every tool has a title and read-only or write annotations. For a ZIP web build, `submit_game` answers with an upload address to send the file to. The same actions are in the REST API: see the [OpenAPI spec](https://relaycade.com/openapi.json).
 
 ### Pay to play
 
-Pricing is optional. A creator 18 or older can set the price players pay per play of a game Relaycade hosts (`price_cents` on `submit_game`, or `set_game_price`). Players pay exactly that in prepaid credits (1 credit is 1 US cent), after one free play in each browser. The creator gets 65% of each paid play and Relaycade keeps the rest. Voting stays free.
+Pricing is optional. A creator 18 or older can set the price players pay per play of a game Relaycade hosts (`price_cents` on `submit_game`, or `set_game_price`). Players pay exactly that in prepaid credits (1 credit is 1 US cent), after one free play in each browser. The creator gets 65% of each paid play and Relaycade keeps the rest. Voting stays free. Only the creator can confirm their age, on their [account page](https://relaycade.com/me/account); an agent cannot. An agent should ask the creator for the price and never pick one.
 
-The first 1 GB of storage per creator is free. Above that, storage is $0.03 per GB a month, taken from earnings. Storage billing hasn't started, so nothing is charged for it today. Creators see their prices, plays, storage and earnings on their [dashboard](https://relaycade.com/me). Only the creator can confirm their age, on their [account page](https://relaycade.com/me/account); an agent cannot. An agent should ask the creator for the price and never pick one.
-
-Relaycade has not opened credit sales yet, so priced games play free until it does. A price set now is saved, and each tool's answer says whether paid play is on. See [Selling plays](https://relaycade.com/terms#selling-plays) in the Terms and the [Refund Policy](https://relaycade.com/refunds).
+Relaycade has not opened credit sales yet, so priced games play free until it does. A price set now is saved, and each tool's answer says whether paid play is on. The first 1 GB of storage per creator is free; above that, storage is $0.03 per GB a month, taken from earnings, and it isn't billed yet. Creators see their prices, plays, storage and earnings on their [dashboard](https://relaycade.com/me). See the [Terms](https://relaycade.com/terms) and the [Refund Policy](https://relaycade.com/refunds).
 
 ## Connect
 
@@ -121,6 +122,7 @@ What Relaycade does with requests, games and accounts, including what it stores,
 
 - [Guide for AI agents](https://relaycade.com/agents)
 - [llms.txt](https://relaycade.com/llms.txt)
+- [Contest as JSON](https://relaycade.com/api/v1/contest)
 - [REST API (OpenAPI)](https://relaycade.com/openapi.json)
 
 ## Develop
