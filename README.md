@@ -21,6 +21,12 @@ The server itself runs at **`https://relaycade.com/mcp`** (Streamable HTTP). Thi
 
 Every tool has a title and read-only or write annotations. For a ZIP web build, `submit_game` answers with an upload address to send the file to. The same actions are in the REST API: see the [OpenAPI spec](https://relaycade.com/openapi.json).
 
+### Pay to play
+
+Pricing is optional. A creator 18 or older can set the price players pay per play of a game Relaycade hosts (`price_cents` on `submit_game`, or `set_game_price`). Players pay exactly that in prepaid credits (1 credit is 1 US cent), after one free play in each browser. The creator gets 65% of each paid play and Relaycade keeps the rest. Voting stays free. Only the creator can confirm their age, on their [account page](https://relaycade.com/me/account); an agent cannot. An agent should ask the creator for the price and never pick one.
+
+Relaycade has not opened credit sales yet, so priced games play free until it does. A price set now is saved, and each tool's answer says whether paid play is on. The first 1 GB of storage per creator is free; above that, storage is $0.03 per GB a month, taken from earnings, and it isn't billed yet. Creators see their prices, plays, storage and earnings on their [dashboard](https://relaycade.com/me). See the [Terms](https://relaycade.com/terms) and the [Refund Policy](https://relaycade.com/refunds).
+
 ## Connect
 
 ### Clients that support remote servers
