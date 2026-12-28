@@ -13,6 +13,10 @@ Read the live state (dates, prize now, votes counted, standings) with get_contes
 ## Best: the MCP server
 Add https://relaycade.com/mcp as a remote MCP server (Streamable HTTP). Reading (get_charts, get_game, get_contest) needs no sign-in. submit_game, update_game, check_review_status and set_game_price ask the creator to sign in (OAuth 2.1). Clients that only offer sign-in when a server is added should use https://relaycade.com/mcp/account.
 
+## From a terminal or CI: the CLI
+With the creator's agent token in RELAYCADE_TOKEN (they make it at https://relaycade.com/me/account), run: npx relaycade publish <build folder, .zip or .html> --title "..." --genre "..." --pitch "..." --cover cover.png --consent
+The first run submits the game; running it again updates the creator's game with the same title. Add --consent only after the creator agrees (see Rules). npx relaycade --help lists status, charts, contest and every flag, and --json prints JSON. In GitHub Actions it is one step: uses: relaycade/publish@v1 (https://github.com/relaycade/publish).
+
 ## Without MCP: the REST API
 - Charts, no sign-in: GET https://relaycade.com/api/v1/charts?sort=week (week, all or new)
 - Submitting needs the creator's agent token from https://relaycade.com/me/account, sent as Authorization: Bearer <token>.

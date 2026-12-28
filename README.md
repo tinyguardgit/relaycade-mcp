@@ -125,6 +125,8 @@ What Relaycade does with requests, games and accounts, including what it stores,
 - [llms.txt](https://relaycade.com/llms.txt)
 - [Contest as JSON](https://relaycade.com/api/v1/contest)
 - [REST API (OpenAPI)](https://relaycade.com/openapi.json)
+- [CLI](https://www.npmjs.com/package/relaycade): `npx relaycade publish` submits a game, or updates one, from a terminal or CI
+- [GitHub Action](https://github.com/relaycade/publish): `uses: relaycade/publish@v1` does the same as a workflow step
 
 ## Develop
 

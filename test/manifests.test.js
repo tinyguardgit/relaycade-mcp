@@ -36,9 +36,23 @@ test('the README and the skill name every tool the server offers, and GEMINI.md 
   assert.ok(text('GEMINI.md').includes('update_game'), 'GEMINI.md');
 });
 
-test('the skill keeps to tools every agent has, and to commands that are published', () => {
+// npx relaycade and relaycade/publish@v1 were held out of the skill until they existed. Both were released on
+// 2026-12-28 (npm relaycade 1.0.0, tags v1 and v1.0.0), and the test below now expects them.
+test('the skill keeps to tools every agent has', () => {
   const skill = text('skills/relaycade-publish/SKILL.md');
-  for (const word of ['relaycade_submit', 'forge_export', 'npx relaycade', 'relaycade/publish@'])
+  for (const word of ['relaycade_submit', 'forge_export'])
     assert.ok(!skill.includes(word), word);
   assert.ok(skill.includes('never invent links'));
+});
+
+// The command (npm package relaycade) and the GitHub Action live in github.com/relaycade/publish.
+test('the README and the skill name the CLI and the GitHub Action', () => {
+  const readme = text('README.md'), skill = text('skills/relaycade-publish/SKILL.md');
+  for (const [name, words] of [['README', readme], ['skill', skill]]) {
+    assert.ok(words.includes('npx relaycade publish'), name + ': the command');
+    assert.ok(words.includes('relaycade/publish@v1'), name + ': the Action');
+    assert.ok(words.includes('https://github.com/relaycade/publish'), name + ': the repository');
+  }
+  assert.ok(readme.includes('https://www.npmjs.com/package/relaycade'));
+  assert.ok(skill.includes('RELAYCADE_TOKEN') && skill.includes('--consent'));
 });
